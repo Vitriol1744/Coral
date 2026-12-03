@@ -24,7 +24,7 @@
 	#define CORAL_CALLTYPE __cdecl
 	#define CORAL_HOSTFXR_NAME "hostfxr.dll"
 
-	// TODO(Emily): On Windows shouldn't this use the `UNICODE` macro?
+    // TODO(Emily): On Windows shouldn't this use the `UNICODE` macro?
 	#ifdef _WCHAR_T_DEFINED
 		#define CORAL_WIDE_CHARS
 	#endif
@@ -41,25 +41,23 @@
 #ifdef CORAL_WIDE_CHARS
 	#define CORAL_STR(s) L##s
 
+namespace Coral {
 	using CharType [[deprecated(CORAL_LEAK_UC_TYPES_MSG_P(Coral::UCChar))]] = wchar_t;
 	using StringView [[deprecated(CORAL_LEAK_UC_TYPES_MSG_P(Coral::UCStringView))]] = std::wstring_view;
-
-	namespace Coral {
-		using UCChar = wchar_t;
-		using UCStringView = std::wstring_view;
-		using UCString = std::wstring;
-	}
+	using UCChar = wchar_t;
+	using UCStringView = std::wstring_view;
+	using UCString = std::wstring;
+}
 #else
 	#define CORAL_STR(s) s
 
+namespace Coral {
 	using CharType [[deprecated(CORAL_LEAK_UC_TYPES_MSG_P(Coral::UCChar))]] = char;
 	using StringView [[deprecated(CORAL_LEAK_UC_TYPES_MSG_P(Coral::UCStringView))]] = std::string_view;
-
-	namespace Coral {
-		using UCChar = char;
-		using UCStringView = std::string_view;
-		using UCString = std::string;
-	}
+	using UCChar = char;
+	using UCStringView = std::string_view;
+	using UCString = std::string;
+}
 #endif
 
 // TODO(Emily): Make a better system for supported version ranges (See `HostInstance.cpp:GetHostFXRPath()`)
@@ -67,7 +65,7 @@
 #define CORAL_DOTNET_TARGET_VERSION_MAJOR 8
 #define CORAL_DOTNET_TARGET_VERSION_MAJOR_STR '8'
 */
-#define CORAL_UNMANAGED_CALLERS_ONLY ((const UCChar*) (-1ULL))
+#define CORAL_UNMANAGED_CALLERS_ONLY ((const UCChar*)(-1ULL))
 
 namespace Coral {
 

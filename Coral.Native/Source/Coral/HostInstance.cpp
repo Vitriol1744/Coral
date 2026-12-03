@@ -194,7 +194,7 @@ namespace Coral {
 				auto dirPath = dir.path().filename();
 				char version = dirPath.string()[0];
 
-				if (version != '9')
+				if (version != '1')
 					continue;
 
 				auto res = dir / std::filesystem::path(CORAL_HOSTFXR_NAME);
